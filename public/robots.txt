@@ -1,0 +1,32 @@
+User-agent: *
+
+Allow: /
+
+# Administrator area
+Disallow: /admin/
+
+# Private account areas
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /projects
+Disallow: /project-invitations
+
+# Private user activity
+Disallow: /my-questions
+Disallow: /my-events
+Disallow: /my-applications
+Disallow: /consultations
+Disallow: /notifications
+Disallow: /newsletter
+
+# Auth / account utility pages
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Authenticated creation/application pages
+Disallow: /questions/ask
+Disallow: /opportunities/*/apply
+
+Sitemap: http://127.0.0.1:8000/sitemap.xml

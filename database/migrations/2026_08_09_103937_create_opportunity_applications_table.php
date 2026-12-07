@@ -1,0 +1,48 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('opportunity_applications', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('opportunity_id')
+                ->constrained('opportunities')
+                ->cascadeOnDelete();
+
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            $table->text('cover_letter')->nullable();
+            $table->string('resume_path')->nullable();
+
+            $table->enum('status', [
+                'draft',
+                'submitted',
+                'reviewing',
+                'accepted',
+                'rejected'
+            ])->default('draft');
+
+            $table->timestamp('submitted_at')->nullable();
+
+            $table->timestamps();
+
+            $table->unique([
+                'opportunity_id',
+                'user_id'
+            ]);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('opportunity_applications');
+    }
+};
